@@ -8,12 +8,21 @@ export const fetchProducts = async (): Promise<Product[]> => {
   return res.data;
 };
 
-export const purchaseProduct = async (productId: string, quantity: number) => {
+export const purchaseProduct = async (productId: any, quantity: number) => {
   const res = await axios.post(`${API_URL}/purchase`, { productId, quantity });
   return res.data;
 };
+export const getProductTotal = async (productId: any, quantity: number) => {
+  const res = await axios.post(`${API_URL}/get-product-total`, { productId, quantity });
+  return res.data;
+};
+export const getProductTotalMultiple = async (data: any) => {
+  console.log('data::: ', data);
+  const res = await axios.post(`${API_URL}/get-product-total-multiple`, { items: data });
+  return res.data;
+};
 
-export const checkoutSale = async (productId: string, quantity: number, discount: number) => {
-  const res = await axios.post(`${API_URL}/sales/checkout`, { productId, quantity, discount });
+export const checkoutSale = async (data: any, discount: number) => {
+  const res = await axios.post(`${API_URL}/sales/checkout-multiple`, { items: data, discount });
   return res.data;
 };

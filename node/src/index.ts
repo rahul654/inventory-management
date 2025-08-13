@@ -3,8 +3,8 @@ import cors from 'cors';
 import morgan from "morgan";
 import logger from "./utils/logger";
 import { getProducts } from './controllers/productController';
-import { purchaseProduct } from './controllers/purchaseController';
-import { checkoutSale } from './controllers/saleController';
+import { purchaseProduct, getProductTotal, getProductTotalMultiple } from './controllers/purchaseController';
+import { checkoutSale, checkoutSaleMultipleProduct } from './controllers/saleController';
 
 const app = express();
 
@@ -22,7 +22,10 @@ const router = express.Router();
 
 router.get('/api/products', getProducts);
 router.post('/api/purchase', purchaseProduct);
+router.post('/api/get-product-total', getProductTotal);
+router.post('/api/get-product-total-multiple', getProductTotalMultiple);
 router.post('/api/sales/checkout', checkoutSale);
+router.post('/api/sales/checkout-multiple', checkoutSaleMultipleProduct);
 
 app.use('/', router);
 
